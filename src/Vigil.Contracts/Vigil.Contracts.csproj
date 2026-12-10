@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Temporal workflow/activity payloads and event schema: plain records, BCL only (no package or project references). -->
+
+</Project>

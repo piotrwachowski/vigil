@@ -1,0 +1,87 @@
+<Project>
+
+  <!--
+    Central Package Management. Every version is an exact pin, checked on nuget.org on 2026-12-03.
+    Transitive pinning lifts transitive dependencies to the versions listed here
+    (e.g. MAF 1.28.0 depends on Microsoft.Extensions.AI 10.11.0; Vigil pins 11.0.1).
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- Aspire 17 -->
+  <ItemGroup>
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Docker" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.JavaScript" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Npgsql" Version="17.0.0" />
+  </ItemGroup>
+
+  <!-- Temporal -->
+  <ItemGroup>
+    <PackageVersion Include="Temporalio" Version="1.22.0" />
+    <PackageVersion Include="Temporalio.Extensions.Hosting" Version="1.22.0" />
+    <PackageVersion Include="Temporalio.Extensions.DiagnosticSource" Version="1.22.0" />
+    <PackageVersion Include="Temporalio.Extensions.OpenTelemetry" Version="1.22.0" />
+    <PackageVersion Include="Temporalio.Extensions.MicrosoftAgentFramework" Version="0.0.1" />
+    <!-- Transitive (plugin depends on 1.20.0): aligned with the Temporalio SDK pin. -->
+    <PackageVersion Include="Temporalio.Extensions.WorkflowStreams" Version="1.22.0" />
+  </ItemGroup>
+
+  <!-- Microsoft Agent Framework + Microsoft.Extensions.AI -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Agents.AI" Version="1.28.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.1" />
+    <!-- Transitive (MAF 1.28.0 depends on 10.11.0): aligned with the MEAI 11 pin. -->
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation" Version="11.0.1" />
+    <!-- LLM-judged quality evaluators (Groundedness), real-model evals only (tests/Vigil.Evals). -->
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.Quality" Version="11.0.1" />
+    <!-- Eval result store (disk) and HTML report history; real-model evals only (tests/Vigil.Evals). -->
+    <PackageVersion Include="Microsoft.Extensions.AI.Evaluation.Reporting" Version="11.0.1" />
+    <!-- OpenAI-compatible providers (OpenAI, Azure OpenAI v1 endpoint, Ollama /v1); worker only. -->
+    <PackageVersion Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
+    <PackageVersion Include="OpenAI" Version="2.15.0" />
+  </ItemGroup>
+
+  <!-- ASP.NET Core, hosting, data -->
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Http.Resilience" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.ServiceDiscovery" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
+    <!-- pgvector: the EF plugin works on EF Core 11 / Npgsql 11; Pgvector is its own dependency, pinned for the Npgsql
+         data source (UseVector). -->
+    <PackageVersion Include="Pgvector" Version="0.3.2" />
+    <PackageVersion Include="Pgvector.EntityFrameworkCore" Version="0.3.0" />
+  </ItemGroup>
+
+  <!-- OpenTelemetry -->
+  <ItemGroup>
+    <PackageVersion Include="OpenTelemetry.Exporter.InMemory" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+  </ItemGroup>
+
+  <!-- Testing -->
+  <ItemGroup>
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+    <PackageVersion Include="TngTech.ArchUnitNET" Version="0.13.5" />
+    <!-- Property-based testing: Apache-2.0, native C#, net11.0 asset, no dependencies (FsCheck needs FSharp.Core). -->
+    <PackageVersion Include="CsCheck" Version="5.0.2" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+  </ItemGroup>
+
+</Project>

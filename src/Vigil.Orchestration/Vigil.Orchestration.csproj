@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Temporal workflows, AgentFactory, AgentAsTool/DelegateToAgent functions, activities, interceptors. -->
+
+  <ItemGroup>
+    <PackageReference Include="Temporalio" />
+    <PackageReference Include="Temporalio.Extensions.MicrosoftAgentFramework" />
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Extensions.AI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vigil.Agents\Vigil.Agents.csproj" />
+    <ProjectReference Include="..\Vigil.Contracts\Vigil.Contracts.csproj" />
+    <ProjectReference Include="..\Vigil.Domain\Vigil.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

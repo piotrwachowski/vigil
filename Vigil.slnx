@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vigil.Agents/Vigil.Agents.csproj" />
+    <Project Path="src/Vigil.Api/Vigil.Api.csproj" />
+    <Project Path="src/Vigil.AppHost/Vigil.AppHost.csproj" />
+    <Project Path="src/Vigil.Contracts/Vigil.Contracts.csproj" />
+    <Project Path="src/Vigil.Domain/Vigil.Domain.csproj" />
+    <Project Path="src/Vigil.Infrastructure/Vigil.Infrastructure.csproj" />
+    <Project Path="src/Vigil.MigrationService/Vigil.MigrationService.csproj" />
+    <Project Path="src/Vigil.Orchestration/Vigil.Orchestration.csproj" />
+    <Project Path="src/Vigil.ServiceDefaults/Vigil.ServiceDefaults.csproj" />
+    <Project Path="src/Vigil.Simulation/Vigil.Simulation.csproj" />
+    <Project Path="src/Vigil.Worker/Vigil.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vigil.Api.Tests/Vigil.Api.Tests.csproj" />
+    <Project Path="tests/Vigil.Architecture.Tests/Vigil.Architecture.Tests.csproj" />
+    <Project Path="tests/Vigil.Domain.Tests/Vigil.Domain.Tests.csproj" />
+    <Project Path="tests/Vigil.EndToEnd.Tests/Vigil.EndToEnd.Tests.csproj" />
+    <Project Path="tests/Vigil.Infrastructure.Tests/Vigil.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Vigil.Evals/Vigil.Evals.csproj" />
+    <Project Path="tests/Vigil.Orchestration.Tests/Vigil.Orchestration.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="aspire.config.json" />
+    <File Path="tests/Directory.Build.props" />
+  </Folder>
+</Solution>

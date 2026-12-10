@@ -1,0 +1,20 @@
+<Project>
+
+  <!--
+    Temporalio ships its native Core bridge for 8 runtime identifiers (~230 MB). A build without a
+    RuntimeIdentifier (every local build, test and `aspire run`) copies all of them into each bin folder:
+    about 225 MB per project that references Temporal. Local builds only ever load the host's library,
+    so keep just that one. Builds with a RuntimeIdentifier (container images from `aspire deploy`,
+    `dotnet publish -r ...`) resolve their RID's native asset differently and are not touched.
+    Set VigilKeepAllTemporalRuntimes=true to restore the portable layout.
+  -->
+  <Target Name="VigilKeepHostTemporalRuntimeOnly"
+          AfterTargets="ResolvePackageAssets"
+          Condition="'$(RuntimeIdentifier)' == '' and '$(VigilKeepAllTemporalRuntimes)' != 'true'">
+    <ItemGroup>
+      <RuntimeTargetsCopyLocalItems Remove="@(RuntimeTargetsCopyLocalItems)"
+          Condition="'%(RuntimeTargetsCopyLocalItems.NuGetPackageId)' == 'Temporalio' and '%(RuntimeTargetsCopyLocalItems.RuntimeIdentifier)' != '$(NETCoreSdkRuntimeIdentifier)'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,21 @@
+bin/
+obj/
+node_modules/
+.vs/
+.idea/
+*.user
+.claude/settings.local.json
+TestResults/
+/artifacts/
+
+# Aspire: generated deployment artifacts (.env.<environment> holds resolved secrets) and local state
+aspire-output/
+.aspire/
+
+# Playwright MCP screenshots and snapshots (local design review)
+.playwright-mcp/
+
+# Playwright end-to-end output
+web/vigil-ui/test-results/
+web/vigil-ui/playwright-report/
+web/vigil-ui/.vitest/

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain model and policies. No infrastructure dependencies (enforced by Vigil.Architecture.Tests). -->
+
+</Project>

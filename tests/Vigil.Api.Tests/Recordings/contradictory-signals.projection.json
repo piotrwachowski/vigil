@@ -1,0 +1,496 @@
+{
+  "id": "rec-contradictory-signals-e2a12890",
+  "scenario": "contradictory-signals",
+  "alert": "NDR: LAPTOP-12 (user m.kowalski) connected to 198.51.100.77, an IP on a threat-intelligence block list.",
+  "status": "closed",
+  "startedAt": "2026-12-04T19:20:49.678491+00:00",
+  "updatedAt": "2026-12-04T19:20:58.093561+00:00",
+  "lastSeq": 484,
+  "eventCount": 124,
+  "report": {
+    "subject": "report-1",
+    "classification": "false_positive",
+    "confidence": 0.8,
+    "summary": "False positive on LAPTOP-12: the activity is legitimate (AcmeUpdater.exe, destination 198.51.100.77 explained by the evidence)."
+  },
+  "previousReports": [],
+  "disposition": "Accepted",
+  "pending": [],
+  "actions": [],
+  "decisions": [
+    {
+      "id": "decision-1",
+      "kind": "Review",
+      "subject": "report-1",
+      "decision": "accept",
+      "actor": "alice@soc.example",
+      "reason": "Reviewed the report.",
+      "detail": null,
+      "at": "2026-12-04T19:20:58.093561+00:00"
+    }
+  ],
+  "counters": {
+    "modelCalls": 33,
+    "toolCalls": 14,
+    "tokens": 0,
+    "delegations": 10,
+    "results": 10
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "rec-contradictory-signals-e2a12890",
+        "agent": "soc_manager",
+        "kind": "manager",
+        "workflowId": "rec-contradictory-signals-e2a12890",
+        "parentId": null,
+        "state": "completed",
+        "task": null,
+        "modelCalls": 8,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:49.678491+00:00",
+        "startedAt": "2026-12-04T19:20:49.678491+00:00",
+        "finishedAt": "2026-12-04T19:20:58.093561+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/identity-1",
+        "agent": "identity",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/identity-1",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Assess authentication activity for LAPTOP-12 and its user.",
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.055376+00:00",
+        "startedAt": "2026-12-04T19:20:50.380557+00:00",
+        "finishedAt": "2026-12-04T19:20:50.68398+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "agent": "endpoint",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Assess what ran on LAPTOP-12 around the alert.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.055376+00:00",
+        "startedAt": "2026-12-04T19:20:50.42281+00:00",
+        "finishedAt": "2026-12-04T19:20:53.18747+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/network-1",
+        "agent": "network",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/network-1",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Assess outbound connections from LAPTOP-12, including 198.51.100.77.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.055376+00:00",
+        "startedAt": "2026-12-04T19:20:50.478532+00:00",
+        "finishedAt": "2026-12-04T19:20:50.976184+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "agent": "threat_intel",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Assess the reputation and role of 198.51.100.77 contacted from LAPTOP-12.",
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.055376+00:00",
+        "startedAt": "2026-12-04T19:20:50.382103+00:00",
+        "finishedAt": "2026-12-04T19:20:51.177758+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/threat_intel-1/threat_context#1",
+        "agent": "threat_context",
+        "kind": "subagent",
+        "workflowId": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "parentId": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "state": "completed",
+        "task": "Find campaign context for 198.51.100.77.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.685362+00:00",
+        "startedAt": "2026-12-04T19:20:50.685362+00:00",
+        "finishedAt": "2026-12-04T19:20:51.085326+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/endpoint-1/config_assessment#1",
+        "agent": "config_assessment",
+        "kind": "subagent",
+        "workflowId": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "parentId": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "state": "completed",
+        "task": "Assess the security posture of LAPTOP-12.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.729133+00:00",
+        "startedAt": "2026-12-04T19:20:50.729133+00:00",
+        "finishedAt": "2026-12-04T19:20:51.127932+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/network-2",
+        "agent": "network",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/network-2",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Verify which server name LAPTOP-12 used towards 198.51.100.77 and which domains share that IP.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:53.383049+00:00",
+        "startedAt": "2026-12-04T19:20:53.683086+00:00",
+        "finishedAt": "2026-12-04T19:20:54.186285+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/forensics-1",
+        "agent": "forensics",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/forensics-1",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Correlate all findings on LAPTOP-12 into a timeline and check the cited evidence.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:54.582032+00:00",
+        "startedAt": "2026-12-04T19:20:54.882708+00:00",
+        "finishedAt": "2026-12-04T19:20:55.686319+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/forensics-1/timeline_reconstruction#1",
+        "agent": "timeline_reconstruction",
+        "kind": "subagent",
+        "workflowId": "rec-contradictory-signals-e2a12890/forensics-1",
+        "parentId": "rec-contradictory-signals-e2a12890/forensics-1",
+        "state": "completed",
+        "task": "Reconstruct the timeline on LAPTOP-12.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:55.18317+00:00",
+        "startedAt": "2026-12-04T19:20:55.18317+00:00",
+        "finishedAt": "2026-12-04T19:20:55.586225+00:00"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/risk_assessment-1",
+        "agent": "risk_assessment",
+        "kind": "specialist",
+        "workflowId": "rec-contradictory-signals-e2a12890/risk_assessment-1",
+        "parentId": "rec-contradictory-signals-e2a12890",
+        "state": "completed",
+        "task": "Assess the business risk for LAPTOP-12 and its user.",
+        "modelCalls": 2,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:55.9825+00:00",
+        "startedAt": "2026-12-04T19:20:56.283164+00:00",
+        "finishedAt": "2026-12-04T19:20:56.586496+00:00"
+      }
+    ],
+    "edges": [
+      {
+        "id": "rec-contradictory-signals-e2a12890/identity-1",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/identity-1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-1",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-2",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/network-1",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/network-1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-3",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-4",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/threat_intel-1/threat_context#1",
+        "from": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "to": "rec-contradictory-signals-e2a12890/threat_intel-1/threat_context#1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890/threat_intel-1",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/endpoint-1/config_assessment#1",
+        "from": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "to": "rec-contradictory-signals-e2a12890/endpoint-1/config_assessment#1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890/endpoint-1",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/network-2",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/network-2",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-5",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/forensics-1",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/forensics-1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-6",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/forensics-1/timeline_reconstruction#1",
+        "from": "rec-contradictory-signals-e2a12890/forensics-1",
+        "to": "rec-contradictory-signals-e2a12890/forensics-1/timeline_reconstruction#1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890/forensics-1",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-contradictory-signals-e2a12890/risk_assessment-1",
+        "from": "rec-contradictory-signals-e2a12890",
+        "to": "rec-contradictory-signals-e2a12890/risk_assessment-1",
+        "callerWorkflowId": "rec-contradictory-signals-e2a12890",
+        "taskId": "task-7",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 5,
+      "at": "2026-12-04T19:20:49.678491+00:00",
+      "type": "INVESTIGATION_STARTED",
+      "actor": "vigil",
+      "summary": "Investigation started: NDR: LAPTOP-12 (user m.kowalski) connected to 198.51.100.77, an IP on a threat-intelligence block list."
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-04T19:20:50.055376+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 identity: Assess authentication activity for LAPTOP-12 and its user."
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-04T19:20:50.055376+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 endpoint: Assess what ran on LAPTOP-12 around the alert."
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-04T19:20:50.055376+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 network: Assess outbound connections from LAPTOP-12, including 198.51.100.77."
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-04T19:20:50.055376+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 threat_intel: Assess the reputation and role of 198.51.100.77 contacted from LAPTOP-12."
+    },
+    {
+      "seq": 132,
+      "at": "2026-12-04T19:20:50.685362+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "threat_intel",
+      "summary": "threat_intel \u2192 threat_context: Find campaign context for 198.51.100.77."
+    },
+    {
+      "seq": 146,
+      "at": "2026-12-04T19:20:50.729133+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "endpoint",
+      "summary": "endpoint \u2192 config_assessment: Assess the security posture of LAPTOP-12."
+    },
+    {
+      "seq": 168,
+      "at": "2026-12-04T19:20:50.822794+00:00",
+      "type": "TASK_RESULT",
+      "actor": "identity",
+      "summary": "identity: 0 failed and 1 successful logins on LAPTOP-12."
+    },
+    {
+      "seq": 205,
+      "at": "2026-12-04T19:20:51.072468+00:00",
+      "type": "TASK_RESULT",
+      "actor": "network",
+      "summary": "network: AcmeUpdater.exe on LAPTOP-12 connected to 198.51.100.77 as updates.acme-software.example; the IP serves updates.acme-software.example, cdn-bad.example."
+    },
+    {
+      "seq": 213,
+      "at": "2026-12-04T19:20:51.085326+00:00",
+      "type": "TASK_RESULT",
+      "actor": "threat_context",
+      "summary": "threat_context: 198.51.100.77: Shared hosting IP: cdn-bad.example is botnet command-and-control; updates.acme-software.example is the vendor\u0027s legitimate update service."
+    },
+    {
+      "seq": 216,
+      "at": "2026-12-04T19:20:51.127932+00:00",
+      "type": "TASK_RESULT",
+      "actor": "config_assessment",
+      "summary": "config_assessment: LAPTOP-12: Windows 11 laptop; Acme Office Suite installed by IT; EDR in block mode."
+    },
+    {
+      "seq": 225,
+      "at": "2026-12-04T19:20:51.272951+00:00",
+      "type": "TASK_RESULT",
+      "actor": "threat_intel",
+      "summary": "threat_intel: 198.51.100.77 is rated malicious; Shared hosting IP: cdn-bad.example is botnet command-and-control; updates.acme-software.example is the vendor\u0027s legitimate update service."
+    },
+    {
+      "seq": 242,
+      "at": "2026-12-04T19:20:53.210838+00:00",
+      "type": "TASK_RESULT",
+      "actor": "endpoint",
+      "summary": "endpoint: AcmeUpdater.exe is signed, managed software started by services.exe."
+    },
+    {
+      "seq": 256,
+      "at": "2026-12-04T19:20:53.282645+00:00",
+      "type": "CONFLICT_DETECTED",
+      "actor": "soc_manager",
+      "summary": "Conflict conflict-1: endpoint and threat_intel disagree: Endpoint sees a vendor-signed updater; threat intelligence rates the destination IP malicious."
+    },
+    {
+      "seq": 257,
+      "at": "2026-12-04T19:20:53.383049+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 network: Verify which server name LAPTOP-12 used towards 198.51.100.77 and which domains share that IP."
+    },
+    {
+      "seq": 304,
+      "at": "2026-12-04T19:20:54.282755+00:00",
+      "type": "TASK_RESULT",
+      "actor": "network",
+      "summary": "network: AcmeUpdater.exe on LAPTOP-12 connected to 198.51.100.77 as updates.acme-software.example; the IP serves updates.acme-software.example, cdn-bad.example."
+    },
+    {
+      "seq": 327,
+      "at": "2026-12-04T19:20:54.482375+00:00",
+      "type": "CONFLICT_RESOLVED",
+      "actor": "soc_manager",
+      "summary": "Resolved conflict-1: The updater talked to the vendor\u0027s own domain on a shared-hosting IP; the malicious rating belongs to a co-hosted domain."
+    },
+    {
+      "seq": 328,
+      "at": "2026-12-04T19:20:54.582032+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 forensics: Correlate all findings on LAPTOP-12 into a timeline and check the cited evidence."
+    },
+    {
+      "seq": 359,
+      "at": "2026-12-04T19:20:55.18317+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "forensics",
+      "summary": "forensics \u2192 timeline_reconstruction: Reconstruct the timeline on LAPTOP-12."
+    },
+    {
+      "seq": 384,
+      "at": "2026-12-04T19:20:55.586225+00:00",
+      "type": "TASK_RESULT",
+      "actor": "timeline_reconstruction",
+      "summary": "timeline_reconstruction: Timeline on LAPTOP-12: logins, then AcmeUpdater.exe, then the connection to 198.51.100.77."
+    },
+    {
+      "seq": 398,
+      "at": "2026-12-04T19:20:55.782654+00:00",
+      "type": "TASK_RESULT",
+      "actor": "forensics",
+      "summary": "forensics: The findings are consistent with legitimate, managed activity; the suspicious signal is explained."
+    },
+    {
+      "seq": 409,
+      "at": "2026-12-04T19:20:55.9825+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 risk_assessment: Assess the business risk for LAPTOP-12 and its user."
+    },
+    {
+      "seq": 440,
+      "at": "2026-12-04T19:20:56.683134+00:00",
+      "type": "TASK_RESULT",
+      "actor": "risk_assessment",
+      "summary": "risk_assessment: Low risk: the activity on LAPTOP-12 is explained and expected."
+    },
+    {
+      "seq": 451,
+      "at": "2026-12-04T19:20:56.982705+00:00",
+      "type": "REVIEW_REQUESTED",
+      "actor": "vigil",
+      "summary": "Report report-1 awaits review: false_positive"
+    },
+    {
+      "seq": 482,
+      "at": "2026-12-04T19:20:58.093561+00:00",
+      "type": "HUMAN_DECISION",
+      "actor": "alice@soc.example",
+      "summary": "alice@soc.example: accept report-1 (Reviewed the report.)"
+    },
+    {
+      "seq": 484,
+      "at": "2026-12-04T19:20:58.093561+00:00",
+      "type": "INVESTIGATION_COMPLETED",
+      "actor": "vigil",
+      "summary": "Completed: false_positive, Accepted"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "conflict-1",
+      "first": "finding-7",
+      "firstAgent": "endpoint",
+      "second": "finding-5",
+      "secondAgent": "threat_intel",
+      "reason": "Endpoint sees a vendor-signed updater; threat intelligence rates the destination IP malicious.",
+      "state": "resolved",
+      "resolution": "The updater talked to the vendor\u0027s own domain on a shared-hosting IP; the malicious rating belongs to a co-hosted domain."
+    }
+  ]
+}

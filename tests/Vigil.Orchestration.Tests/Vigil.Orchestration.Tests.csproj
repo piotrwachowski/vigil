@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vigil.Orchestration\Vigil.Orchestration.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Simulation\Vigil.Simulation.csproj" />
+    <!-- Model client registry (config guard) and the worker process for the crash/resume harness. -->
+    <ProjectReference Include="..\..\src\Vigil.Worker\Vigil.Worker.csproj" />
+    <!-- Built only, run as a process by the replica tests (the deployment's migration job). -->
+    <ProjectReference Include="..\..\src\Vigil.MigrationService\Vigil.MigrationService.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PostgreSQL for the crash harness's worker processes (needs Docker Desktop, like Vigil.Infrastructure.Tests). -->
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <!-- Temporal SDK metrics on a System.Diagnostics.Metrics meter (load test: schedule-to-start latencies). -->
+    <PackageReference Include="Temporalio.Extensions.DiagnosticSource" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Golden workflow histories for replay tests. -->
+    <None Include="Histories\**\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "stryker-config": {
+    "project": "Vigil.Domain.csproj",
+    "test-runner": "mtp",
+    "target-framework": "net11.0",
+    "concurrency": 1,
+    "coverage-analysis": "perTest",
+    "mutate": ["**/*.cs", "!**/obj/**"],
+    "ignore-methods": ["*ThrowIfNull", "*Exception.ctor"],
+    "reporters": ["json", "html", "progress"],
+    "thresholds": { "high": 90, "low": 85, "break": 85 }
+  }
+}

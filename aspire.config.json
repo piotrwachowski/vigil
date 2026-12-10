@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "src/Vigil.AppHost/Vigil.AppHost.csproj"
+  }
+}

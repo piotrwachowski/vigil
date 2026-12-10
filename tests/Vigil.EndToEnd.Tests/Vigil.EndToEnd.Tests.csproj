@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Starts the whole AppHost (Docker Desktop required): Postgres, Temporal, API, Worker, UI. -->
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.Testing" />
+    <PackageReference Include="Temporalio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vigil.AppHost\Vigil.AppHost.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Contracts\Vigil.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

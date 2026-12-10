@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    API tests. The fast ones run the API alone; the integration ones (ApiWorld) add PostgreSQL (Testcontainers), a local
+    Temporal dev server and an in-process scripted worker. The test project may reference the worker side; the API itself
+    never does (architecture tests).
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="CsCheck" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="OpenTelemetry.Exporter.InMemory" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vigil.Api\Vigil.Api.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Orchestration\Vigil.Orchestration.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Simulation\Vigil.Simulation.csproj" />
+    <!-- Aliased: the worker and the API both have a top-level Program. -->
+    <ProjectReference Include="..\..\src\Vigil.Worker\Vigil.Worker.csproj" Aliases="worker" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Recordings\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

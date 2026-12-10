@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Agent catalog: definitions, prompts, output schemas, tool sets. Worker-only (never referenced by Vigil.Api). -->
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Extensions.AI" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Prompts\*.md" LogicalName="Vigil.Agents.Prompts.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vigil.Contracts\Vigil.Contracts.csproj" />
+    <ProjectReference Include="..\Vigil.Domain\Vigil.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

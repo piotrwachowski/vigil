@@ -1,0 +1,19 @@
+{
+  "stryker-config": {
+    "project": "Vigil.Orchestration.csproj",
+    "test-runner": "mtp",
+    "target-framework": "net11.0",
+    "concurrency": 1,
+    "coverage-analysis": "perTest",
+    "mutate": [
+      "**/Context/ContextBroker.cs",
+      "**/Investigations/InvestigationRuntime.cs",
+      "**/Tools/ResponseActionFunction.cs",
+      "**/Memory/MemoryRecords.cs"
+    ],
+    "test-case-filter": "ClassName!~CrashResumeTests&ClassName!~LoadTests",
+    "ignore-methods": ["*ThrowIfNull", "*Exception.ctor"],
+    "reporters": ["json", "html", "progress"],
+    "thresholds": { "high": 95, "low": 90, "break": 90 }
+  }
+}

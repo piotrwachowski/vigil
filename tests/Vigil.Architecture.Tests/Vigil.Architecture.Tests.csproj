@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="TngTech.ArchUnitNET" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vigil.Agents\Vigil.Agents.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Api\Vigil.Api.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Contracts\Vigil.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Domain\Vigil.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Infrastructure\Vigil.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Orchestration\Vigil.Orchestration.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Simulation\Vigil.Simulation.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Worker\Vigil.Worker.csproj" />
+  </ItemGroup>
+
+</Project>

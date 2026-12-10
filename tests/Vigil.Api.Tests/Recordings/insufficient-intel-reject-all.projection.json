@@ -1,0 +1,619 @@
+{
+  "id": "rec-insufficient-intel-reject-all-29390045",
+  "scenario": "insufficient-intel",
+  "alert": "EDR: outlook.exe spawned mshta.exe on LAPTOP-21 (user a.nowak); outbound HTTPS to 203.0.113.99.",
+  "status": "closed",
+  "startedAt": "2026-12-04T19:20:49.720716+00:00",
+  "updatedAt": "2026-12-04T19:20:58.388984+00:00",
+  "lastSeq": 493,
+  "eventCount": 132,
+  "report": {
+    "subject": "report-1",
+    "classification": "true_positive",
+    "confidence": 0.8,
+    "summary": "Compromise of LAPTOP-21: outlook.exe started mshta.exe, which contacted 203.0.113.99 (attacker infrastructure per threat context). Facts are cited by evidence id; the campaign attribution is an inference."
+  },
+  "previousReports": [],
+  "disposition": "Accepted",
+  "pending": [],
+  "actions": [
+    {
+      "id": "action-1",
+      "kind": "isolate_host",
+      "target": "LAPTOP-21",
+      "reason": "mshta.exe on LAPTOP-21 beacons to 203.0.113.99.",
+      "evidence": [
+        "ev-proc-301",
+        "ev-net-301"
+      ],
+      "status": "rejected",
+      "decisionId": "decision-1",
+      "refusal": null
+    },
+    {
+      "id": "action-2",
+      "kind": "disable_account",
+      "target": "a.nowak",
+      "reason": "a.nowak ran the malicious chain on LAPTOP-21.",
+      "evidence": [
+        "ev-proc-301"
+      ],
+      "status": "rejected",
+      "decisionId": "decision-2",
+      "refusal": null
+    },
+    {
+      "id": "action-3",
+      "kind": "block_ip",
+      "target": "203.0.113.99",
+      "reason": "203.0.113.99 is the command-and-control endpoint.",
+      "evidence": [
+        "ev-net-301"
+      ],
+      "status": "rejected",
+      "decisionId": "decision-3",
+      "refusal": null
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision-1",
+      "kind": "Action",
+      "subject": "action-1",
+      "decision": "reject",
+      "actor": "alice@soc.example",
+      "reason": "Not now.",
+      "detail": null,
+      "at": "2026-12-04T19:20:58.230738+00:00"
+    },
+    {
+      "id": "decision-2",
+      "kind": "Action",
+      "subject": "action-2",
+      "decision": "reject",
+      "actor": "alice@soc.example",
+      "reason": "Not now.",
+      "detail": null,
+      "at": "2026-12-04T19:20:58.248444+00:00"
+    },
+    {
+      "id": "decision-3",
+      "kind": "Action",
+      "subject": "action-3",
+      "decision": "reject",
+      "actor": "alice@soc.example",
+      "reason": "Not now.",
+      "detail": null,
+      "at": "2026-12-04T19:20:58.265949+00:00"
+    },
+    {
+      "id": "decision-4",
+      "kind": "Review",
+      "subject": "report-1",
+      "decision": "accept",
+      "actor": "alice@soc.example",
+      "reason": "Reviewed the report.",
+      "detail": null,
+      "at": "2026-12-04T19:20:58.388984+00:00"
+    }
+  ],
+  "counters": {
+    "modelCalls": 33,
+    "toolCalls": 14,
+    "tokens": 0,
+    "delegations": 11,
+    "results": 11
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045",
+        "agent": "soc_manager",
+        "kind": "manager",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045",
+        "parentId": null,
+        "state": "completed",
+        "task": null,
+        "modelCalls": 7,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:49.720716+00:00",
+        "startedAt": "2026-12-04T19:20:49.720716+00:00",
+        "finishedAt": "2026-12-04T19:20:58.388984+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/identity-1",
+        "agent": "identity",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/identity-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Assess authentication activity for LAPTOP-21 and its user.",
+        "modelCalls": 2,
+        "toolCalls": 1,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.05643+00:00",
+        "startedAt": "2026-12-04T19:20:50.427925+00:00",
+        "finishedAt": "2026-12-04T19:20:50.777765+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "agent": "endpoint",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Assess what ran on LAPTOP-21 around the alert.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.05643+00:00",
+        "startedAt": "2026-12-04T19:20:50.472911+00:00",
+        "finishedAt": "2026-12-04T19:20:53.229148+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/network-1",
+        "agent": "network",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/network-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Assess outbound connections from LAPTOP-21, including 203.0.113.99.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.05643+00:00",
+        "startedAt": "2026-12-04T19:20:50.372843+00:00",
+        "finishedAt": "2026-12-04T19:20:50.927163+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-1",
+        "agent": "threat_intel",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/threat_intel-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Assess the reputation and role of 203.0.113.99 contacted from LAPTOP-21.",
+        "modelCalls": 2,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.05643+00:00",
+        "startedAt": "2026-12-04T19:20:50.322064+00:00",
+        "finishedAt": "2026-12-04T19:20:50.690343+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/endpoint-1/config_assessment#1",
+        "agent": "config_assessment",
+        "kind": "subagent",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "state": "completed",
+        "task": "Assess the security posture of LAPTOP-21.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:50.839028+00:00",
+        "startedAt": "2026-12-04T19:20:50.839028+00:00",
+        "finishedAt": "2026-12-04T19:20:53.191025+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "agent": "threat_intel",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Enrich 203.0.113.99: its reputation is unknown. Use passive DNS and threat context on its domains.",
+        "modelCalls": 3,
+        "toolCalls": 3,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:53.482421+00:00",
+        "startedAt": "2026-12-04T19:20:53.782924+00:00",
+        "finishedAt": "2026-12-04T19:20:54.886159+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-2/ioc_enrichment#1",
+        "agent": "ioc_enrichment",
+        "kind": "subagent",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "parentId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "state": "completed",
+        "task": "Enrich 203.0.113.99.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:53.883091+00:00",
+        "startedAt": "2026-12-04T19:20:53.883091+00:00",
+        "finishedAt": "2026-12-04T19:20:54.286091+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-2/threat_context#1",
+        "agent": "threat_context",
+        "kind": "subagent",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "parentId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "state": "completed",
+        "task": "Find campaign context for the domains of 203.0.113.99.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:54.382828+00:00",
+        "startedAt": "2026-12-04T19:20:54.382828+00:00",
+        "finishedAt": "2026-12-04T19:20:54.786564+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "agent": "forensics",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Correlate all findings on LAPTOP-21 into a timeline and check the cited evidence.",
+        "modelCalls": 3,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:55.18317+00:00",
+        "startedAt": "2026-12-04T19:20:55.483642+00:00",
+        "finishedAt": "2026-12-04T19:20:56.286525+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/forensics-1/timeline_reconstruction#1",
+        "agent": "timeline_reconstruction",
+        "kind": "subagent",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "state": "completed",
+        "task": "Reconstruct the timeline on LAPTOP-21.",
+        "modelCalls": 2,
+        "toolCalls": 0,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:55.782654+00:00",
+        "startedAt": "2026-12-04T19:20:55.782654+00:00",
+        "finishedAt": "2026-12-04T19:20:56.188652+00:00"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/risk_assessment-1",
+        "agent": "risk_assessment",
+        "kind": "specialist",
+        "workflowId": "rec-insufficient-intel-reject-all-29390045/risk_assessment-1",
+        "parentId": "rec-insufficient-intel-reject-all-29390045",
+        "state": "completed",
+        "task": "Assess the business risk for LAPTOP-21 and its user.",
+        "modelCalls": 2,
+        "toolCalls": 2,
+        "tokens": 0,
+        "requestedAt": "2026-12-04T19:20:56.58236+00:00",
+        "startedAt": "2026-12-04T19:20:56.88279+00:00",
+        "finishedAt": "2026-12-04T19:20:57.186219+00:00"
+      }
+    ],
+    "edges": [
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/identity-1",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/identity-1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-1",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-2",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/network-1",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/network-1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-3",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-1",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/threat_intel-1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-4",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/endpoint-1/config_assessment#1",
+        "from": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "to": "rec-insufficient-intel-reject-all-29390045/endpoint-1/config_assessment#1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045/endpoint-1",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-5",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-2/ioc_enrichment#1",
+        "from": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "to": "rec-insufficient-intel-reject-all-29390045/threat_intel-2/ioc_enrichment#1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/threat_intel-2/threat_context#1",
+        "from": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "to": "rec-insufficient-intel-reject-all-29390045/threat_intel-2/threat_context#1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045/threat_intel-2",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-6",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/forensics-1/timeline_reconstruction#1",
+        "from": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "to": "rec-insufficient-intel-reject-all-29390045/forensics-1/timeline_reconstruction#1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045/forensics-1",
+        "taskId": null,
+        "placement": "InWorkflow",
+        "state": "completed"
+      },
+      {
+        "id": "rec-insufficient-intel-reject-all-29390045/risk_assessment-1",
+        "from": "rec-insufficient-intel-reject-all-29390045",
+        "to": "rec-insufficient-intel-reject-all-29390045/risk_assessment-1",
+        "callerWorkflowId": "rec-insufficient-intel-reject-all-29390045",
+        "taskId": "task-7",
+        "placement": "ChildWorkflow",
+        "state": "completed"
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "seq": 9,
+      "at": "2026-12-04T19:20:49.720716+00:00",
+      "type": "INVESTIGATION_STARTED",
+      "actor": "vigil",
+      "summary": "Investigation started: EDR: outlook.exe spawned mshta.exe on LAPTOP-21 (user a.nowak); outbound HTTPS to 203.0.113.99."
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-04T19:20:50.05643+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 identity: Assess authentication activity for LAPTOP-21 and its user."
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-04T19:20:50.05643+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 endpoint: Assess what ran on LAPTOP-21 around the alert."
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-04T19:20:50.05643+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 network: Assess outbound connections from LAPTOP-21, including 203.0.113.99."
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-04T19:20:50.05643+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 threat_intel: Assess the reputation and role of 203.0.113.99 contacted from LAPTOP-21."
+    },
+    {
+      "seq": 170,
+      "at": "2026-12-04T19:20:50.829297+00:00",
+      "type": "TASK_RESULT",
+      "actor": "threat_intel",
+      "summary": "threat_intel: The reputation of 203.0.113.99 is unknown to threat intelligence; its role cannot be assessed yet."
+    },
+    {
+      "seq": 172,
+      "at": "2026-12-04T19:20:50.839028+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "endpoint",
+      "summary": "endpoint \u2192 config_assessment: Assess the security posture of LAPTOP-21."
+    },
+    {
+      "seq": 173,
+      "at": "2026-12-04T19:20:50.829297+00:00",
+      "type": "TASK_RESULT",
+      "actor": "identity",
+      "summary": "identity: 0 failed and 1 successful logins on LAPTOP-21."
+    },
+    {
+      "seq": 199,
+      "at": "2026-12-04T19:20:51.023123+00:00",
+      "type": "TASK_RESULT",
+      "actor": "network",
+      "summary": "network: mshta.exe on LAPTOP-21 connected to 203.0.113.99 as login-sso-portal.example; the IP serves login-sso-portal.example."
+    },
+    {
+      "seq": 240,
+      "at": "2026-12-04T19:20:53.191025+00:00",
+      "type": "TASK_RESULT",
+      "actor": "config_assessment",
+      "summary": "config_assessment: LAPTOP-21: Windows 11 laptop; EDR in detect-only mode."
+    },
+    {
+      "seq": 252,
+      "at": "2026-12-04T19:20:53.282645+00:00",
+      "type": "TASK_RESULT",
+      "actor": "endpoint",
+      "summary": "endpoint: Suspicious execution chain: outlook.exe started mshta.exe (mshta.exe https://login-sso-portal.example/s.hta)."
+    },
+    {
+      "seq": 260,
+      "at": "2026-12-04T19:20:53.482421+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 threat_intel: Enrich 203.0.113.99: its reputation is unknown. Use passive DNS and threat context on its domains."
+    },
+    {
+      "seq": 278,
+      "at": "2026-12-04T19:20:53.883091+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "threat_intel",
+      "summary": "threat_intel \u2192 ioc_enrichment: Enrich 203.0.113.99."
+    },
+    {
+      "seq": 309,
+      "at": "2026-12-04T19:20:54.286091+00:00",
+      "type": "TASK_RESULT",
+      "actor": "ioc_enrichment",
+      "summary": "ioc_enrichment: 203.0.113.99 resolves to login-sso-portal.example."
+    },
+    {
+      "seq": 315,
+      "at": "2026-12-04T19:20:54.382828+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "threat_intel",
+      "summary": "threat_intel \u2192 threat_context: Find campaign context for the domains of 203.0.113.99."
+    },
+    {
+      "seq": 337,
+      "at": "2026-12-04T19:20:54.786564+00:00",
+      "type": "TASK_RESULT",
+      "actor": "threat_context",
+      "summary": "threat_context: login-sso-portal.example: Domain registered 2026-11-30; hosts an HTA dropper and a fake SSO page harvesting credentials."
+    },
+    {
+      "seq": 347,
+      "at": "2026-12-04T19:20:54.982909+00:00",
+      "type": "TASK_RESULT",
+      "actor": "threat_intel",
+      "summary": "threat_intel: 203.0.113.99 hosts login-sso-portal.example: Domain registered 2026-11-30; hosts an HTA dropper and a fake SSO page harvesting credentials."
+    },
+    {
+      "seq": 361,
+      "at": "2026-12-04T19:20:55.18317+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 forensics: Correlate all findings on LAPTOP-21 into a timeline and check the cited evidence."
+    },
+    {
+      "seq": 399,
+      "at": "2026-12-04T19:20:55.782654+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "forensics",
+      "summary": "forensics \u2192 timeline_reconstruction: Reconstruct the timeline on LAPTOP-21."
+    },
+    {
+      "seq": 418,
+      "at": "2026-12-04T19:20:56.188652+00:00",
+      "type": "TASK_RESULT",
+      "actor": "timeline_reconstruction",
+      "summary": "timeline_reconstruction: Timeline on LAPTOP-21: logins, then mshta.exe, then the connection to 203.0.113.99."
+    },
+    {
+      "seq": 426,
+      "at": "2026-12-04T19:20:56.383217+00:00",
+      "type": "TASK_RESULT",
+      "actor": "forensics",
+      "summary": "forensics: The findings form a consistent attack chain: initial execution, then outbound command-and-control traffic."
+    },
+    {
+      "seq": 437,
+      "at": "2026-12-04T19:20:56.58236+00:00",
+      "type": "TASK_REQUESTED",
+      "actor": "soc_manager",
+      "summary": "soc_manager \u2192 risk_assessment: Assess the business risk for LAPTOP-21 and its user."
+    },
+    {
+      "seq": 464,
+      "at": "2026-12-04T19:20:57.282412+00:00",
+      "type": "TASK_RESULT",
+      "actor": "risk_assessment",
+      "summary": "risk_assessment: High risk: LAPTOP-21 and its user have access to sensitive systems; containment is urgent pending analyst approval."
+    },
+    {
+      "seq": 470,
+      "at": "2026-12-04T19:20:57.482445+00:00",
+      "type": "HUMAN_APPROVAL_REQUIRED",
+      "actor": "soc_manager",
+      "summary": "Approval required for action-1: isolate_host LAPTOP-21"
+    },
+    {
+      "seq": 471,
+      "at": "2026-12-04T19:20:57.482445+00:00",
+      "type": "HUMAN_APPROVAL_REQUIRED",
+      "actor": "soc_manager",
+      "summary": "Approval required for action-2: disable_account a.nowak"
+    },
+    {
+      "seq": 472,
+      "at": "2026-12-04T19:20:57.482445+00:00",
+      "type": "HUMAN_APPROVAL_REQUIRED",
+      "actor": "soc_manager",
+      "summary": "Approval required for action-3: block_ip 203.0.113.99"
+    },
+    {
+      "seq": 485,
+      "at": "2026-12-04T19:20:58.230738+00:00",
+      "type": "HUMAN_DECISION",
+      "actor": "alice@soc.example",
+      "summary": "alice@soc.example: reject action-1 (Not now.)"
+    },
+    {
+      "seq": 486,
+      "at": "2026-12-04T19:20:58.248444+00:00",
+      "type": "HUMAN_DECISION",
+      "actor": "alice@soc.example",
+      "summary": "alice@soc.example: reject action-2 (Not now.)"
+    },
+    {
+      "seq": 487,
+      "at": "2026-12-04T19:20:58.265949+00:00",
+      "type": "HUMAN_DECISION",
+      "actor": "alice@soc.example",
+      "summary": "alice@soc.example: reject action-3 (Not now.)"
+    },
+    {
+      "seq": 490,
+      "at": "2026-12-04T19:20:58.304143+00:00",
+      "type": "REVIEW_REQUESTED",
+      "actor": "vigil",
+      "summary": "Report report-1 awaits review: true_positive"
+    },
+    {
+      "seq": 491,
+      "at": "2026-12-04T19:20:58.388984+00:00",
+      "type": "HUMAN_DECISION",
+      "actor": "alice@soc.example",
+      "summary": "alice@soc.example: accept report-1 (Reviewed the report.)"
+    },
+    {
+      "seq": 493,
+      "at": "2026-12-04T19:20:58.388984+00:00",
+      "type": "INVESTIGATION_COMPLETED",
+      "actor": "vigil",
+      "summary": "Completed: true_positive, Accepted"
+    }
+  ],
+  "conflicts": []
+}

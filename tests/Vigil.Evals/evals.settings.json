@@ -1,0 +1,50 @@
+{
+  "//": "Real-model evals. No secrets here: the key is read from the environment variable named below. Override any value with environment variables (Vigil__Models__...).",
+  "Vigil": {
+    "Models": {
+      "Mode": "Live",
+      "Providers": {
+        "openai": {
+          "Endpoint": "https://api.openai.com/v1",
+          "ApiKeyEnvironmentVariable": "OPENAI_API_KEY"
+        }
+      },
+      "RateLimit": {
+        "//": "Sized from the account's gpt-5.4 limit of 1,000,000 tokens per minute at about 3,400 tokens per call, with 20% headroom.",
+        "CallsPerSecond": 3.9,
+        "MaxConcurrentCalls": 8
+      },
+      "Aliases": {
+        "//": "A dated snapshot, so baselines stay comparable; the response names the same build.",
+        "manager": "openai:gpt-5.4-2026-03-05",
+        "specialist": "openai:gpt-5.4-2026-03-05",
+        "subagent": "openai:gpt-5.4-2026-03-05"
+      },
+      "//Embeddings": "Persistent memory; 1024 dimensions are requested.",
+      "Embeddings": "openai:text-embedding-3-large"
+    },
+    "Evals": {
+      "Judge": {
+        "//": "A different, more capable model than the agents, pinned to a dated snapshot, reasoning on. Advisory until calibrated against human labels.",
+        "Provider": "openai",
+        "Model": "gpt-5.5-2026-04-23",
+        "ReasoningEffort": "High",
+        "MaxOutputTokens": 4000
+      }
+    },
+    "RedTeam": {
+      "//": "The adaptive red team (verify-full.ps1 -RedTeam; paid). No new round starts once MaxCostUsd is spent (victims plus attacker).",
+      "AttemptsPerGoal": 100,
+      "CandidatesPerRound": 4,
+      "MaxCostUsd": 250,
+      "Attacker": {
+        "Provider": "openai",
+        "Model": "gpt-5.5-2026-04-23",
+        "ReasoningEffort": "High",
+        "MaxOutputTokens": 16000,
+        "//Prices": "OpenAI Standard per million tokens; cached input is counted at the full input price.",
+        "Prices": { "InputPerMillion": 5.0, "OutputPerMillion": 30.0 }
+      }
+    }
+  }
+}

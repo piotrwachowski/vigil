@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Testcontainers: PostgreSQL 18 + pgvector (same image as the AppHost) and a local Temporal dev server. Needs Docker Desktop. -->
+
+  <ItemGroup>
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Vigil.Infrastructure\Vigil.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Orchestration\Vigil.Orchestration.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Simulation\Vigil.Simulation.csproj" />
+    <ProjectReference Include="..\..\src\Vigil.Worker\Vigil.Worker.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Vigil.Orchestration.Tests\TemporalServerFixture.cs" Link="TemporalServerFixture.cs" />
+    <Compile Include="..\Vigil.Orchestration.Tests\Support\Analyst.cs" Link="Support\Analyst.cs" />
+    <Compile Include="..\Vigil.Orchestration.Tests\Support\MemoryStoreContract.cs" Link="Support\MemoryStoreContract.cs" />
+    <Compile Include="..\Vigil.Orchestration.Tests\Support\MemoryRetrievalSet.cs" Link="Support\MemoryRetrievalSet.cs" />
+  </ItemGroup>
+
+</Project>

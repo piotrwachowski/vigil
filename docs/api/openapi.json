@@ -1,0 +1,2487 @@
+{
+  "openapi": "3.2.0",
+  "info": {
+    "title": "Vigil API",
+    "description": "Investigations, human decisions and the live event stream (Server-Sent Events). Generated; reviewed as docs/api/openapi.json.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/agents": {
+      "get": {
+        "tags": [
+          "Agents"
+        ],
+        "summary": "The agent catalog as the worker published it (latest version of each agent), without the system prompts.",
+        "operationId": "ListAgents",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgentView"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/info": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "operationId": "GetSystemInfo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/investigations": {
+      "post": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "Creates an investigation from an alert; repeating it with the same id returns the same investigation.",
+        "operationId": "CreateInvestigation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInvestigationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationTicket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpValidationProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "The dashboard: one summary per investigation.",
+        "operationId": "ListInvestigations",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/InvestigationSummary"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}": {
+      "get": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "The workspace read model of one investigation.",
+        "operationId": "GetInvestigation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvestigationProjection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/events": {
+      "get": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "The investigation\u0027s events as Server-Sent Events; resume with Last-Event-ID or fromSeq. Ends after INVESTIGATION_COMPLETED.",
+        "operationId": "StreamInvestigationEvents",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Last-Event-ID",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromSeq",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "required": [
+                    "data"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventEnvelope"
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/context/{packetId}": {
+      "get": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "A context packet an agent received, with the agent\u0027s previous packet as the diff base.",
+        "operationId": "GetContextPacket",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "packetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextPacketResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/findings": {
+      "get": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "Every agent\u0027s findings: observations and inferences with the evidence ids they cite.",
+        "operationId": "ListFindings",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FindingsRecord"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/evidence": {
+      "get": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "The evidence the agents\u0027 tools collected, with provenance and an integrity check.",
+        "operationId": "ListEvidence",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EvidenceRecord"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/review": {
+      "post": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "Reviews the report under review: accept, reject or request_more.",
+        "operationId": "SubmitReview",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/actions/{actionId}/decision": {
+      "post": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "Approves or rejects a proposed response action.",
+        "operationId": "DecideAction",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionDecisionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/investigations/{id}/questions/{requestId}/answer": {
+      "post": {
+        "tags": [
+          "Investigations"
+        ],
+        "summary": "Answers a question the SOC Manager asked.",
+        "operationId": "AnswerQuestion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "requestId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/memory": {
+      "get": {
+        "tags": [
+          "Memory"
+        ],
+        "summary": "The newest incident cases and lessons of a memory scope (kind: incident_case or lesson; limit 1 to 500, default 100).",
+        "operationId": "ListMemory",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "schema": {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string",
+              "default": "default"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer",
+              "format": "int32",
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MemoryItemView"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/memory/status": {
+      "post": {
+        "tags": [
+          "Memory"
+        ],
+        "summary": "A lead takes a memory item out of use (not_in_use) or puts it back (in_use), with a reason.",
+        "operationId": "ChangeMemoryStatus",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemoryStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemoryStatusReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionDecisionRequest": {
+        "required": [
+          "decision",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "description": "\u0060approve\u0060 or \u0060reject\u0060."
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "description": "Approve or reject a proposed response action."
+      },
+      "AgentPlacement": {
+        "enum": [
+          "InWorkflow",
+          "ChildWorkflow"
+        ],
+        "description": "Where a collaborator agent runs relative to the agent that calls it."
+      },
+      "AgentView": {
+        "required": [
+          "name",
+          "description",
+          "modelAlias",
+          "instructionsVersion",
+          "tools",
+          "collaborators",
+          "placement",
+          "maxModelCalls",
+          "context"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "modelAlias": {
+            "type": "string"
+          },
+          "instructionsVersion": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "collaborators": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "placement": {
+            "$ref": "#/components/schemas/AgentPlacement"
+          },
+          "maxModelCalls": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "context": {
+            "$ref": "#/components/schemas/ContextPolicy"
+          }
+        },
+        "description": "An agent of the catalog as the API shows it: everything but its system prompt, which stays on the worker.\r\nstring AgentView.InstructionsVersion identifies the prompt."
+      },
+      "AnswerRequest": {
+        "required": [
+          "answer"
+        ],
+        "type": "object",
+        "properties": {
+          "answer": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "description": "Answer a question the SOC Manager asked."
+      },
+      "ArtifactRef": {
+        "required": [
+          "id",
+          "kind",
+          "sha256"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "description": "Claim-check reference: workflow payloads carry this instead of the content."
+      },
+      "ContextPacket": {
+        "required": [
+          "id",
+          "investigationId",
+          "agent",
+          "workflowId",
+          "text",
+          "sha256",
+          "estimatedTokens",
+          "sources",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "investigationId": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "workflowId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "estimatedTokens": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtifactRef"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Exactly what one agent invocation was given (persisted, so the Context Inspector can show and diff it).\r\nint ContextPacket.EstimatedTokens is an estimate (about four characters per token)."
+      },
+      "ContextPacketResponse": {
+        "required": [
+          "packet",
+          "previousPacketId"
+        ],
+        "type": "object",
+        "properties": {
+          "packet": {
+            "$ref": "#/components/schemas/ContextPacket"
+          },
+          "previousPacketId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A context packet as an agent received it, and the agent\u0027s previous packet (the Context Inspector\u0027s diff base)."
+      },
+      "ContextPolicy": {
+        "required": [
+          "artifactKinds",
+          "fromAgents",
+          "maxTokens"
+        ],
+        "type": "object",
+        "properties": {
+          "artifactKinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fromAgents": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maxTokens": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "memory": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "What the agent may read from persistent memory; none when null.",
+                "$ref": "#/components/schemas/MemoryPolicy"
+              }
+            ]
+          }
+        },
+        "description": "Declarative access policy of an agent: which artifact kinds, produced by which agents, may enter its context\r\npacket, and the packet\u0027s token budget. Part of the pinned agent spec."
+      },
+      "CreateInvestigationRequest": {
+        "required": [
+          "scenario",
+          "alert"
+        ],
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "type": "string",
+            "description": "The synthetic dataset the read-only tools query, e.g. \u0060suspicious-laptop\u0060."
+          },
+          "alert": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "type": "string",
+            "description": "The alert text the SOC Manager starts from."
+          },
+          "id": {
+            "maxLength": 64,
+            "minLength": 3,
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional client-chosen id (idempotent create); generated when absent."
+          },
+          "settings": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Optional budgets, limits and SLAs.",
+                "$ref": "#/components/schemas/InvestigationSettings"
+              }
+            ]
+          }
+        },
+        "description": "Create an investigation from an alert. With Id, repeating the request returns the same investigation."
+      },
+      "DecisionReceipt": {
+        "required": [
+          "decisionId",
+          "subject",
+          "outcome"
+        ],
+        "type": "object",
+        "properties": {
+          "decisionId": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string"
+          }
+        },
+        "description": "What an accepted human command recorded: the decision id (audit) and its effect."
+      },
+      "EventEnvelope": {
+        "required": [
+          "seq",
+          "eventId",
+          "type",
+          "actor",
+          "occurredAt",
+          "recordedAt",
+          "workflowId",
+          "payload"
+        ],
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "eventId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "workflowId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "payload": {
+            "$ref": "#/components/schemas/JsonElement"
+          }
+        },
+        "description": "One event of the stream (SSE \u0060data\u0060; the SSE \u0060id\u0060 is long EventEnvelope.Seq and the SSE \u0060event\u0060 is\r\nstring EventEnvelope.Type). A \u0060heartbeat\u0060 event carries the last sequence number and no id."
+      },
+      "EvidenceRecord": {
+        "required": [
+          "evidenceId",
+          "collectedBy",
+          "source",
+          "collectedAt",
+          "sha256",
+          "intact",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "evidenceId": {
+            "type": "string"
+          },
+          "collectedBy": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "collectedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "intact": {
+            "type": "boolean",
+            "description": "True when the content still matches its SHA-256."
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "description": "One piece of stored evidence as the \u0060get_evidence\u0060 tool returns it (with an integrity check)."
+      },
+      "ExecutionGraph": {
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphNode"
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphEdge"
+            }
+          }
+        },
+        "description": "The agent tree as it ran: the manager, specialists (child workflows) and sub-agents (in their caller\u0027s workflow)."
+      },
+      "FindingsRecord": {
+        "required": [
+          "artifactId",
+          "agent",
+          "summary",
+          "observations",
+          "inferences",
+          "limitations"
+        ],
+        "type": "object",
+        "properties": {
+          "artifactId": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          },
+          "inferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Inference"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "An agent\u0027s stored findings as the \u0060list_findings\u0060 tool returns them."
+      },
+      "GraphEdge": {
+        "required": [
+          "id",
+          "from",
+          "to",
+          "callerWorkflowId",
+          "taskId",
+          "placement",
+          "state"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "callerWorkflowId": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "placement": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "description": "A delegation from one agent to another."
+      },
+      "GraphNode": {
+        "required": [
+          "id",
+          "agent",
+          "kind",
+          "workflowId",
+          "parentId",
+          "state",
+          "task",
+          "modelCalls",
+          "toolCalls",
+          "tokens"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "agent": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "\u0060manager\u0060, \u0060specialist\u0060 (own workflow) or \u0060subagent\u0060 (in its caller\u0027s workflow)."
+          },
+          "workflowId": {
+            "type": "string"
+          },
+          "parentId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "description": "\u0060requested\u0060, \u0060running\u0060 or \u0060completed\u0060."
+          },
+          "task": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "modelCalls": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "toolCalls": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "requestedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the task was handed over (the investigation\u0027s start for the manager).",
+            "format": "date-time"
+          },
+          "startedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the agent first ran.",
+            "format": "date-time"
+          },
+          "finishedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the agent first completed.",
+            "format": "date-time"
+          }
+        }
+      },
+      "HttpValidationProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Inference": {
+        "required": [
+          "statement",
+          "confidence",
+          "evidenceRefs"
+        ],
+        "type": "object",
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "format": "double"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "A conclusion drawn from evidence; \u0060Confidence\u0060 is 0.0 to 1.0."
+      },
+      "InvestigationProjection": {
+        "required": [
+          "id",
+          "scenario",
+          "alert",
+          "status",
+          "startedAt",
+          "updatedAt",
+          "lastSeq",
+          "eventCount",
+          "report",
+          "previousReports",
+          "disposition",
+          "pending",
+          "actions",
+          "decisions",
+          "counters",
+          "graph",
+          "timeline",
+          "conflicts"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "alert": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastSeq": {
+            "type": "integer",
+            "description": "The last event folded in (resume point).",
+            "format": "int64"
+          },
+          "eventCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "report": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/ProjectedReport"
+              }
+            ]
+          },
+          "previousReports": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectedReport"
+            }
+          },
+          "disposition": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pending": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectedHumanTask"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectedAction"
+            }
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectedDecision"
+            }
+          },
+          "counters": {
+            "$ref": "#/components/schemas/ProjectedCounters"
+          },
+          "graph": {
+            "$ref": "#/components/schemas/ExecutionGraph"
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineEntry"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectedConflict"
+            }
+          }
+        },
+        "description": "The workspace read model: everything the Incident Workspace shows."
+      },
+      "InvestigationSettings": {
+        "type": "object",
+        "properties": {
+          "tokenBudget": {
+            "type": "integer",
+            "description": "Tokens all agents together may spend.",
+            "format": "int64",
+            "default": 400000
+          },
+          "modelCallBudget": {
+            "type": "integer",
+            "description": "Model calls all agents together may make.",
+            "format": "int32",
+            "default": 200
+          },
+          "maxTasksPerAgent": {
+            "type": "integer",
+            "description": "Delegation cap per specialist.",
+            "format": "int32",
+            "default": 3
+          },
+          "maxRounds": {
+            "type": "integer",
+            "description": "Manager rounds (each up to the manager\u0027s iteration cap) before the run stops without a report.",
+            "format": "int32",
+            "default": 6
+          },
+          "continueAsNewAfterEvents": {
+            "type": "integer",
+            "description": "Continue-as-new once history exceeds this many events (0: only when Temporal suggests it).",
+            "format": "int32",
+            "default": 0
+          },
+          "managerIterationsPerRound": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Overrides the manager\u0027s model-call cap per round (null: the catalog value).",
+            "format": "int32"
+          },
+          "requireReview": {
+            "type": "boolean",
+            "description": "Wait for the analyst\u0027s review of the report (\u0060SubmitReview\u0060) before closing.",
+            "default": true
+          },
+          "humanSla": {
+            "pattern": "^-?(\\d\u002B\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Response SLA of a human task (approval, question, review); past it the task is escalated. Default 4 hours."
+          },
+          "informationTimeout": {
+            "pattern": "^-?(\\d\u002B\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "How long the manager waits for an answer before continuing without one. Default 24 hours."
+          },
+          "maxReviewCycles": {
+            "type": "integer",
+            "description": "How often the analyst may send the report back for more investigation.",
+            "format": "int32",
+            "default": 3
+          },
+          "effectiveHumanSla": {
+            "pattern": "^-?(\\d\u002B\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
+          },
+          "effectiveInformationTimeout": {
+            "pattern": "^-?(\\d\u002B\\.)?\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,7})?$",
+            "type": "string"
+          }
+        },
+        "description": "Budgets and limits of one investigation."
+      },
+      "InvestigationSummary": {
+        "required": [
+          "id",
+          "scenario",
+          "alert",
+          "status",
+          "startedAt",
+          "updatedAt",
+          "classification",
+          "confidence",
+          "disposition",
+          "pendingApprovals",
+          "pendingQuestions",
+          "awaitingReview",
+          "escalated",
+          "delegations",
+          "lastSeq"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scenario": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "alert": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "classification": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "disposition": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "pendingApprovals": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pendingQuestions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "awaitingReview": {
+            "type": "boolean"
+          },
+          "escalated": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "delegations": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastSeq": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "description": "A dashboard row."
+      },
+      "InvestigationTicket": {
+        "required": [
+          "investigationId",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "investigationId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "description": "Returned by the \u0060Open\u0060 Update (Update-with-Start): the investigation exists and is registered."
+      },
+      "JsonElement": {},
+      "MemoryItemView": {
+        "required": [
+          "id",
+          "scope",
+          "kind",
+          "investigationId",
+          "decisionId",
+          "decidedBy",
+          "decidedAt",
+          "alert",
+          "entities",
+          "classification",
+          "disposition",
+          "reason",
+          "text",
+          "status",
+          "expiresAt",
+          "reviewBy",
+          "conflictsWith",
+          "lastChange"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "investigationId": {
+            "type": "string"
+          },
+          "decisionId": {
+            "type": "string"
+          },
+          "decidedBy": {
+            "type": "string"
+          },
+          "decidedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "alert": {
+            "type": "string"
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "classification": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "disposition": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "What the agents are shown."
+          },
+          "status": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "reviewBy": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "conflictsWith": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lastChange": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MemoryStatusNote"
+              }
+            ]
+          }
+        },
+        "description": "A memory item as people read it (no embedding)."
+      },
+      "MemoryPolicy": {
+        "required": [
+          "kinds",
+          "sharedEntityOnly",
+          "maxItems"
+        ],
+        "type": "object",
+        "properties": {
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sharedEntityOnly": {
+            "type": "boolean"
+          },
+          "maxItems": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "description": "An agent\u0027s read rule for persistent memory: which kinds, and whether only items sharing an entity with its\r\ntask. The broker adds at most MaxItems to the packet, as data."
+      },
+      "MemoryStatusNote": {
+        "required": [
+          "status",
+          "actor",
+          "reason",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Who changed a memory item\u0027s status, why and when (audit)."
+      },
+      "MemoryStatusReceipt": {
+        "required": [
+          "itemId",
+          "kind",
+          "investigationId",
+          "previous",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "investigationId": {
+            "type": "string"
+          },
+          "previous": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "description": "What a status change did: the item\u0027s status before and after, and the investigation it came from."
+      },
+      "MemoryStatusRequest": {
+        "required": [
+          "itemId",
+          "status",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "\u0060not_in_use\u0060 or \u0060in_use\u0060."
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The item\u0027s memory scope; \u0060default\u0060 when absent."
+          }
+        },
+        "description": "Take a memory item out of use or put it back."
+      },
+      "Observation": {
+        "required": [
+          "statement",
+          "evidenceRefs"
+        ],
+        "type": "object",
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ProjectedAction": {
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "reason",
+          "evidence",
+          "status",
+          "decisionId",
+          "refusal"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "reason": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string"
+          },
+          "decisionId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "refusal": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A proposed response action: \u0060pending\u0060, \u0060approved\u0060, \u0060rejected\u0060, \u0060executed\u0060 or \u0060refused\u0060 (by policy)."
+      },
+      "ProjectedConflict": {
+        "required": [
+          "id",
+          "first",
+          "firstAgent",
+          "second",
+          "secondAgent",
+          "reason",
+          "state",
+          "resolution"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "first": {
+            "type": "string"
+          },
+          "firstAgent": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "second": {
+            "type": "string"
+          },
+          "secondAgent": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Two findings the SOC Manager found contradictory: \u0060open\u0060, \u0060resolved\u0060 or \u0060unresolved\u0060."
+      },
+      "ProjectedCounters": {
+        "required": [
+          "modelCalls",
+          "toolCalls",
+          "tokens",
+          "delegations",
+          "results"
+        ],
+        "type": "object",
+        "properties": {
+          "modelCalls": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "toolCalls": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "delegations": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "results": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ProjectedDecision": {
+        "required": [
+          "id",
+          "kind",
+          "subject",
+          "decision",
+          "actor",
+          "reason",
+          "detail",
+          "at"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "A human decision as audited."
+      },
+      "ProjectedHumanTask": {
+        "required": [
+          "id",
+          "kind",
+          "summary",
+          "requestedAt",
+          "dueAt",
+          "escalated"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dueAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "escalated": {
+            "type": "boolean"
+          }
+        },
+        "description": "Something waiting for a human (\u0060approval\u0060, \u0060information\u0060 or \u0060review\u0060)."
+      },
+      "ProjectedReport": {
+        "required": [
+          "subject",
+          "classification",
+          "confidence",
+          "summary"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string"
+          },
+          "classification": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
+          },
+          "summary": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "A report as submitted for review (\u0060report-n\u0060)."
+      },
+      "ReviewRequest": {
+        "required": [
+          "verdict",
+          "reason"
+        ],
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "description": "\u0060accept\u0060, \u0060reject\u0060 or \u0060request_more\u0060."
+          },
+          "reason": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "instructions": {
+            "maxLength": 4000,
+            "minLength": 0,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What to investigate further (required for \u0060request_more\u0060)."
+          },
+          "teach": {
+            "type": "boolean",
+            "description": "Keep this correction as a lesson for the agents (persistent memory); with \u0060reject\u0060 or\r\n    \u0060request_more\u0060 only.",
+            "default": false
+          },
+          "correctClassification": {
+            "maxLength": 32,
+            "minLength": 0,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "With Teach: the verdict the analyst says is right, if they name one."
+          }
+        },
+        "description": "The analyst\u0027s review of the report under review."
+      },
+      "SystemInfo": {
+        "required": [
+          "service",
+          "version"
+        ],
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "TimelineEntry": {
+        "required": [
+          "seq",
+          "at",
+          "type",
+          "actor",
+          "summary"
+        ],
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "type": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "description": "One line of the investigation timeline (key events only)."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Agents"
+    },
+    {
+      "name": "Investigations"
+    },
+    {
+      "name": "Memory"
+    },
+    {
+      "name": "System"
+    }
+  ]
+}
